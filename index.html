@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090910">
+<title>HITBOX LAB — Sandbox</title>
+<style>
+:root{color-scheme:dark;--bg:#090910;--panel:#141421;--line:#292943;--purple:#a66bff;--text:#f4f0ff;--muted:#aaa4bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#282044,var(--bg) 55%);font:15px system-ui,sans-serif;color:var(--text);min-height:100vh;padding:24px}
+main{max-width:850px;margin:auto}.brand{letter-spacing:.18em;color:var(--purple);font-weight:800;font-size:13px}
+h1{margin:.35rem 0;font-size:clamp(28px,6vw,42px)}p{color:var(--muted);line-height:1.5}
+.panel{background:linear-gradient(145deg,#171727,#10101a);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:0 16px 50px #0006}
+.stage{height:360px;display:grid;place-items:center;background:radial-gradient(circle,#1b1930,#0b0b13 70%);border:1px solid #29243d;border-radius:16px;overflow:hidden}
+svg{width:min(100%,520px);height:100%}.controls{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:18px}
+input{width:100%;accent-color:var(--purple)}output{color:#d8baff;font-variant-numeric:tabular-nums}
+button{border:1px solid #64409a;background:#24183a;color:#f4eaff;border-radius:12px;padding:11px 16px;font-weight:700}
+.note{font-size:12px;border-left:3px solid var(--purple);padding-left:12px;margin-top:16px}
+@media(max-width:520px){body{padding:16px}.stage{height:290px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">S7 • TRAINING SANDBOX</div>
+<h1>HITBOX LAB</h1>
+<p>Standalone hit-area visualization. Adjust the practice radius and move the marker to explore how a simulated hit area behaves.</p>
+<section class="panel">
+<div class="stage">
+<svg viewBox="0 0 520 360" role="img" aria-label="Practice target with a simulated hit area">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#34304a" stroke-width="1"/></pattern></defs>
+<rect width="520" height="360" fill="url(#grid)"/>
+<circle id="area" cx="260" cy="180" r="72" fill="#a66bff" fill-opacity=".16" stroke="#b98cff" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="260" cy="180" r="38" fill="#29223b" stroke="#d2b5ff" stroke-width="2"/>
+<circle cx="260" cy="180" r="17" fill="#a66bff" fill-opacity=".8"/>
+<path d="M260 118V242M198 180H322" stroke="#e8d9ff" stroke-opacity=".5" stroke-width="1.5"/>
+<text x="260" y="285" fill="#c9b6e8" text-anchor="middle" font-size="13">SIMULATED TARGET</text>
+<text id="radiusText" x="260" y="30" fill="#d8baff" text-anchor="middle" font-size="14">Radius: 72</text>
+</svg>
+</div>
+<div class="controls"><label for="radius">Practice hit-area radius</label><output id="value">72 px</output></div>
+<input id="radius" type="range" min="25" max="145" value="72" aria-label="Practice hit-area radius">
+<div style="display:flex;justify-content:flex-end;margin-top:14px"><button id="reset" type="button">Reset sandbox</button></div>
+<p class="note">Demo only: this page is not connected to PUBG Mobile, does not edit game files, and cannot change in-game hit registration.</p>
+</section>
+</main>
+<script>
+const slider=document.getElementById('radius');
+const area=document.getElementById('area');
+const value=document.getElementById('value');
+const label=document.getElementById('radiusText');
+function update(){const n=Number(slider.value);area.setAttribute('r',n);value.textContent=n+' px';label.textContent='Radius: '+n;}
+slider.addEventListener('input',update);
+document.getElementById('reset').addEventListener('click',()=>{slider.value=72;update();});
+update();
+</script>
+</body>
+</html>
