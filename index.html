@@ -1,57 +1,27 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090910">
-<title>HITBOX LAB — Sandbox</title>
-<style>
-:root{color-scheme:dark;--bg:#090910;--panel:#141421;--line:#292943;--purple:#a66bff;--text:#f4f0ff;--muted:#aaa4bd}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#282044,var(--bg) 55%);font:15px system-ui,sans-serif;color:var(--text);min-height:100vh;padding:24px}
-main{max-width:850px;margin:auto}.brand{letter-spacing:.18em;color:var(--purple);font-weight:800;font-size:13px}
-h1{margin:.35rem 0;font-size:clamp(28px,6vw,42px)}p{color:var(--muted);line-height:1.5}
-.panel{background:linear-gradient(145deg,#171727,#10101a);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:0 16px 50px #0006}
-.stage{height:360px;display:grid;place-items:center;background:radial-gradient(circle,#1b1930,#0b0b13 70%);border:1px solid #29243d;border-radius:16px;overflow:hidden}
-svg{width:min(100%,520px);height:100%}.controls{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:18px}
-input{width:100%;accent-color:var(--purple)}output{color:#d8baff;font-variant-numeric:tabular-nums}
-button{border:1px solid #64409a;background:#24183a;color:#f4eaff;border-radius:12px;padding:11px 16px;font-weight:700}
-.note{font-size:12px;border-left:3px solid var(--purple);padding-left:12px;margin-top:16px}
-@media(max-width:520px){body{padding:16px}.stage{height:290px}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<title>S7 HITBOX LAB V2</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<div class="brand">S7 • TRAINING SANDBOX</div>
-<h1>HITBOX LAB</h1>
-<p>Standalone hit-area visualization. Adjust the practice radius and move the marker to explore how a simulated hit area behaves.</p>
-<section class="panel">
-<div class="stage">
-<svg viewBox="0 0 520 360" role="img" aria-label="Practice target with a simulated hit area">
-<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#34304a" stroke-width="1"/></pattern></defs>
-<rect width="520" height="360" fill="url(#grid)"/>
-<circle id="area" cx="260" cy="180" r="72" fill="#a66bff" fill-opacity=".16" stroke="#b98cff" stroke-width="2" stroke-dasharray="7 5"/>
-<circle cx="260" cy="180" r="38" fill="#29223b" stroke="#d2b5ff" stroke-width="2"/>
-<circle cx="260" cy="180" r="17" fill="#a66bff" fill-opacity=".8"/>
-<path d="M260 118V242M198 180H322" stroke="#e8d9ff" stroke-opacity=".5" stroke-width="1.5"/>
-<text x="260" y="285" fill="#c9b6e8" text-anchor="middle" font-size="13">SIMULATED TARGET</text>
-<text id="radiusText" x="260" y="30" fill="#d8baff" text-anchor="middle" font-size="14">Radius: 72</text>
-</svg>
-</div>
-<div class="controls"><label for="radius">Practice hit-area radius</label><output id="value">72 px</output></div>
-<input id="radius" type="range" min="25" max="145" value="72" aria-label="Practice hit-area radius">
-<div style="display:flex;justify-content:flex-end;margin-top:14px"><button id="reset" type="button">Reset sandbox</button></div>
-<p class="note">Demo only: this page is not connected to PUBG Mobile, does not edit game files, and cannot change in-game hit registration.</p>
-</section>
-</main>
-<script>
-const slider=document.getElementById('radius');
-const area=document.getElementById('area');
-const value=document.getElementById('value');
-const label=document.getElementById('radiusText');
-function update(){const n=Number(slider.value);area.setAttribute('r',n);value.textContent=n+' px';label.textContent='Radius: '+n;}
-slider.addEventListener('input',update);
-document.getElementById('reset').addEventListener('click',()=>{slider.value=72;update();});
-update();
-</script>
-</body>
-</html>
+<div id="boot" class="boot"><div class="boot-logo">S7</div><div class="boot-title">HITBOX LAB</div><div class="boot-sub">V2 · TRAINING SIMULATOR</div><button id="bootStart" class="btn-glow">START TRAINING</button></div>
+<div id="app" class="app hidden">
+<header class="topbar"><div class="brand"><span class="brand-s7">S7</span><span class="brand-name">HITBOX LAB</span><span class="brand-v">V2</span></div><div class="topbar-actions"><button id="btnSettings" class="icon-btn" title="الإعدادات">⚙</button><button id="btnStats" class="icon-btn" title="الإحصائيات">📊</button><button id="btnReset" class="icon-btn danger" title="Reset">⟲</button></div></header>
+<nav class="tabs"><button class="tab active" data-mode="moving">🎯 هدف متحرك</button><button class="tab" data-mode="precision">🎯 دقة التصويب</button><button class="tab" data-mode="hitbox">🔲 مناطق الإصابة</button></nav>
+<div class="hud"><div class="hud-item"><span class="hud-label">النقاط</span><span id="hudScore" class="hud-val">0</span></div><div class="hud-item"><span class="hud-label">الإصابات</span><span id="hudHits" class="hud-val">0</span></div><div class="hud-item"><span class="hud-label">المحاولات</span><span id="hudShots" class="hud-val">0</span></div><div class="hud-item"><span class="hud-label">الدقة</span><span id="hudAcc" class="hud-val">0%</span></div><div class="hud-item"><span class="hud-label">الزمن</span><span id="hudTime" class="hud-val">0.0s</span></div></div>
+<main class="stage-wrap"><canvas id="stage"></canvas><div id="stageMsg" class="stage-msg hidden"></div></main>
+<footer class="bottombar"><button id="btnPause" class="btn-sm">⏸ إيقاف</button><button id="btnNew" class="btn-sm">▶ جولة جديدة</button><span id="modeLabel" class="mode-label">هدف متحرك</span></footer></div>
+<div id="settingsModal" class="modal hidden"><div class="modal-box"><div class="modal-head"><h2>الإعدادات</h2><button class="close" data-close="settingsModal">✕</button></div><div class="modal-body">
+<label class="row"><span>حجم الهدف</span><input type="range" id="setSize" min="20" max="120" step="1" value="60"><em id="setSizeVal">60</em></label>
+<label class="row"><span>سرعة الهدف</span><input type="range" id="setSpeed" min="1" max="10" step="1" value="4"><em id="setSpeedVal">4</em></label>
+<label class="row"><span>مستوى الصعوبة</span><select id="setDiff"><option value="easy">سهل</option><option value="normal" selected>متوسط</option><option value="hard">صعب</option></select></label>
+<label class="row"><span>الصوت</span><input type="checkbox" id="setSound" checked></label>
+<label class="row"><span>الهيدشوت (نقطة الرأس)</span><input type="checkbox" id="setHead" checked></label>
+<label class="row"><span>مدة الجولة (ث)</span><input type="number" id="setDuration" min="10" max="180" step="5" value="60"></label><div class="row-info">إعدادات محفوظة تلقائياً على جهازك (Local Storage).</div></div><div class="modal-foot"><button id="saveSettings" class="btn-glow small">حفظ</button></div></div></div>
+<div id="statsModal" class="modal hidden"><div class="modal-box"><div class="modal-head"><h2>إحصائيات التدريب</h2><button class="close" data-close="statsModal">✕</button></div><div class="modal-body"><div class="stat-grid"><div class="stat-card"><span id="stScore">0</span><small>أفضل نتيجة</small></div><div class="stat-card"><span id="stAcc">0%</span><small>أفضل دقة</small></div><div class="stat-card"><span id="stHits">0</span><small>إجمالي الإصابات</small></div><div class="stat-card"><span id="stShots">0</span><small>إجمالي المحاولات</small></div><div class="stat-card"><span id="stSessions">0</span><small>جولات مكتملة</small></div><div class="stat-card"><span id="stTime">0s</span><small>إجمالي وقت التدريب</small></div></div><button id="clearStats" class="btn-sm w100">🗑 تصفير الإحصائيات</button></div></div></div>
+<script src="app.js"></script>
+</body></html>
